@@ -1,77 +1,117 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruby New Year 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 Ruby ❤️</title>
+
 <style>
-body{margin:0;background:linear-gradient(135deg,#210e26,#802e54);color:white;font-family:Georgia;text-align:center;min-height:100vh;display:grid;place-items:center;padding:15px}
-.card{max-width:450px;width:90%;padding:25px 15px;background:#ffffff16;border:1px solid #eeb7d0;border-radius:25px}
-h1{color:#ffd3e5}
-button{display:block;width:100%;padding:14px;margin:10px 0;border:0;border-radius:12px;background:#ffd5e5;color:#542039;font-size:16px;cursor:pointer}
-#progress{color:#ffcee3}
+body {
+  margin:0;
+  background:linear-gradient(135deg,#210e26,#802e54);
+  color:white;
+  font-family:Georgia,serif;
+  text-align:center;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.card {
+  width:90%;
+  max-width:450px;
+  padding:25px 15px;
+  background:#fff5f8;
+  color:#542039;
+  border-radius:22px;
+  box-sizing:border-box;
+}
+h1 {color:#d42c65;}
+button {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:0;
+  border-radius:12px;
+  background:#ed356b;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+img {
+  width:100%;
+  border-radius:15px;
+  margin:12px 0;
+}
+.hidden {display:none;}
+.message {
+  line-height:1.8;
+  font-size:17px;
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
+
 <div id="welcome">
-<h1>Happy New Year 2027 ✨</h1>
-<h2>A Special Surprise for Ruby ❤️</h2>
-<p>15 questions and one little surprise!</p>
-<button onclick="start()">Let's Start 💌</button>
+<h1>🎉 Happy New Year 2027 🎉</h1>
+<h2>My Chellakutty Ruby ❤️</h2>
+<div style="font-size:65px">🎆💖🎁</div>
+<p>A Special New Year Surprise For You!</p>
+<button onclick="showQuestion()">Let's Start ❤️</button>
 </div>
-<div id="quiz" hidden>
-<p id="progress"></p>
-<h2 id="question"></h2>
-<div id="answers"></div>
+
+<div id="question" class="hidden">
+<h1>Question 1 ❤️</h1>
+<h2>Who am I for you?</h2>
+
+<button onclick="answer()">Best Friend</button>
+<button onclick="answer()">Lover</button>
+<button onclick="answer()">Life Partner</button>
+<button onclick="answer()">All of the above &amp; my favourite Athan ❤️</button>
 </div>
-<div id="finish" hidden>
-<h1>Congratulations Ruby! 🌹</h1>
-<p>You completed all 15 questions!</p>
-<button onclick="reveal()">Open Your Surprise ❤️</button>
+
+<div id="message" class="hidden">
+<h1>My Special Message ❤️</h1>
+<p class="message">
+Happy new year yen life partner Ruby ma ❤️
+
+2026 to 2027 ku move on aavom ma chellakutty.
+
+Same love vo da ❤️
+
+2 per ivlo thooram iruthum 2 perum 2 per melaum vachiruka trust ooda nariya nariya settaigal loda nariya happiness ooda yartaum vittu kudukama ipo irukura mathiru kaiya pudichite life long povom ma ❤️
+</p>
+<button onclick="showSubscription()">Next ❤️</button>
 </div>
-<div id="love" hidden>
-<h1>LOVE SUBSCRIPTION</h1>
-<h1>2027 ❤️</h1>
-<h2>YOU ARE SUBSCRIBED! 🎉</h2>
-<p>STATUS: ACTIVE ✅</p>
-<p>VALID UNTIL: 31 DECEMBER 2027</p>
-<p>Unlimited smiles, happiness, good wishes and beautiful memories! 💌</p>
-<h2>Happy New Year Ruby!</h2>
+
+<div id="subscription" class="hidden">
+<h1>🎉 Thank You Ruby! ❤️</h1>
+<img src="subscription.png" alt="Love Subscription 2027">
 </div>
+
 </div>
+
 <script>
-const q=[
-["What is my biggest dream?",["Own business","Travel","Financial freedom","All of these"]],
-["Which business interests me?",["E-commerce","Restaurant","Travel","Gaming"]],
-["What do I value in friendship?",["Trust","Honesty","Understanding","All of these"]],
-["What is my 2027 goal?",["Success","Learning","Growth","All of these"]],
-["What describes me?",["Dreamer","Hard worker","Funny","All of these"]],
-["What makes me happy?",["Achievements","Good memories","Learning","All of these"]],
-["What do I enjoy learning?",["Business","Technology","Trading","All of these"]],
-["What is important to me?",["Family","Dreams","Friendship","All of these"]],
-["What would I choose?",["New adventure","New business","New skill","All of these"]],
-["What do I want to improve?",["Confidence","Knowledge","Discipline","All of these"]],
-["What is my favourite surprise?",["Sweet message","Thoughtful gift","Funny moment","All of these"]],
-["What is my dream achievement?",["Own brand","Business success","Financial freedom","All of these"]],
-["What should 2027 bring?",["Happiness","Success","Good memories","All of these"]],
-["What would you wish me?",["Good health","Success","Happiness","Everything good"]],
-["Ready for a wonderful 2027?",["YES!","Absolutely!","Let's go!","Of course! ❤️"]]
-];
-let n=0;
-function start(){welcome.hidden=true;quiz.hidden=false;show();}
-function show(){
-progress.innerText="QUESTION "+(n+1)+" / 15";
-question.innerText=q[n][0];
-answers.innerHTML="";
-q[n][1].forEach(a=>{
-let b=document.createElement("button");
-b.innerText=a;
-b.onclick=()=>{n++;if(n<15)show();else{quiz.hidden=true;finish.hidden=false;}};
-answers.appendChild(b);
-});
+function showQuestion() {
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("question").classList.remove("hidden");
 }
-function reveal(){finish.hidden=true;love.hidden=false;}
+
+function answer() {
+ document.getElementById("question").classList.add("hidden");
+ document.getElementById("message").classList.remove("hidden");
+}
+
+function showSubscription() {
+ document.getElementById("message").classList.add("hidden");
+ document.getElementById("subscription").classList.remove("hidden");
+}
 </script>
+
 </body>
 </html>
